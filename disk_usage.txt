@@ -1,0 +1,13 @@
+Following the review of the monitoring dashboard. Review existing monitoring dashboards to properly cover monitoring for ECH deployments.
+
+We notice that the formula to determine the Elastic Cluster Disk Capacity is using the median function:
+
+ 
+(median(elasticsearch.cluster.stats.nodes.fs.total.bytes) - median(elasticsearch.cluster.stats.nodes.fs.available.bytes)) / median(elasticsearch.cluster.stats.nodes.fs.total.bytes)
+
+ 
+We imagined that there is a possibility that this approach could result in us missing a node with a higher Disk Usage than the median Disk Usage.
+ 
+We have noticed in the past that the monitoring dashboard have missed some nodes with high Disk Usage, and believe that this may be the reason.
+ 
+The aim of this ticket is to research if there is a better way to monitor this Disk Usage  to ensure we don't miss any node with higher Disk Usage than the median Disk Usage in each deployment. We would NOT be making any changes to the existing monitoring dashboards, we would just document our findings and educate the necessary teams.
